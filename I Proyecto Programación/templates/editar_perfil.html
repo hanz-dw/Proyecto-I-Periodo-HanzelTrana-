@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Editar perfil{% endblock %}
+
+{% block content %}
+<main class="page-shell profile-page">
+    <section class="profile-card">
+        <span >
+            <img src="{{url_for('static', filename='images/profile_picture.png')}}" alt="">
+        </span>
+        <form method="post" class="profile-form" data-confirm-title="Editar perfil" data-contact-form data-confirm="¿Desea guardar los cambios realizados?" data-confirm-action="Guardar">
+            <label>
+                Nombre
+                <input type="text" name="nombre" value="{{ profile.nombre }}" required>
+            </label>
+
+            <label>
+                Trabajo
+                <input type="text" name="trabajo" value="{{ profile.trabajo }}" required>
+            </label>
+
+            <div class="button-row centered-actions">
+                <button type="submit" class="secondary-btn" >Aceptar</button>
+                <a href="{{ url_for('perfil') }}" class="secondary-btn" data-confirm-title="Editar perfil" data-confirm-link="¿Desea salir sin guardar cambios?" data-confirm-action="Salir">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Detalle del contacto{% endblock %}
+
+{% block content %}
+<main class="page-shell">
+    <section class="split-layout">
+        <aside class="side-list">
+            <a href="{{ url_for('agregar') }}" class="primary-btn">Agregar contacto</a>
+            <div class="mini-list-card">
+                <span ></span>
+                <strong>{{ contact.nombre_completo }}</strong>
+                <small>{{ contact.correo }}</small>
+                <em>{{ contact.telefono }}</em>
+            </div>
+        </aside>
+
+        <section class="contact-detail-card">
+            <div class="detail-heading">
+                <div>
+                    <h1>{{ contact.nombre_completo }}</h1>
+                    <p>{{ contact.estado }}</p>
+                </div>
+            </div>
+
+            <dl class="detail-list">
+                <div>
+                    <dt>Nombre</dt>
+                    <dd>{{ contact.nombre_completo }}</dd>
+                </div>
+                <div>
+                    <dt>Correo</dt>
+                    <dd>{{ contact.correo }}</dd>
+                </div>
+                <div>
+                    <dt>Telefono</dt>
+                    <dd>{{ contact.telefono }}</dd>
+                </div>
+                <div>
+                    <dt>Trabajo</dt>
+                    <dd>{{ contact.categoria }}</dd>
+                </div>
+                <div>
+                    <dt>Estado</dt>
+                    <dd>{{ contact.estado }}</dd>
+                </div>
+                <div>
+                    <dt>Tipo</dt>
+                    <dd>{{ contact.tipo }}</dd>
+                </div>
+                <div>
+                    <dt>Direccion</dt>
+                    <dd>{{ contact.direccion }}</dd>
+                </div>
+            </dl>
+
+            <div class="button-row">
+                <a href="{{ url_for('inicio') }}" class="secondary-btn">Volver</a>
+                <a href="{{ url_for('editar', row_id=contact.row_id) }}" class="secondary-btn">Editar</a>
+                <form method="post" action="{{ url_for('eliminar', row_id=contact.row_id) }}" data-confirm="Desea eliminar este contacto?" data-confirm-action="Eliminar">
+                    <button type="submit" class="danger-btn">Eliminar</button>
+                </form>
+            </div>
+        </section>
+    </section>
+</main>
+{% endblock %}

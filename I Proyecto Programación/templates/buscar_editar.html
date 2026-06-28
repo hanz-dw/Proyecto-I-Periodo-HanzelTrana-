@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Buscar para editar{% endblock %}
+
+{% block content %}
+<main class="page-shell">
+    <section class="search-results-header">
+        <h1>Buscar contacto para editar</h1>
+        <a href="{{ url_for('inicio') }}" class="secondary-btn">Volver</a>
+    </section>
+
+    <form method="get" action="{{ url_for('buscar_para_editar') }}" class="search-form">
+        <input type="search" name="q" value="{{ query }}" placeholder="Nombre del contacto" required>
+        <button type="submit" class="primary-btn">Buscar</button>
+    </form>
+
+    {% if query %}
+    <section class="contact-area">
+        {% if contacts %}
+        <div class="contact-grid">
+            {% for contact in contacts %}
+            <a href="{{ url_for('editar', row_id=contact.row_id) }}" class="contact-card">
+                <span class="mini-avatar"></span>
+                <strong>{{ contact.nombre_completo }}</strong>
+                <span>{{ contact.correo }}</span>
+                <small>{{ contact.telefono }}</small>
+                <em>Editar</em>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h2>Sin resultados</h2>
+            <p>No se encontro ningun contacto para editar.</p>
+        </div>
+        {% endif %}
+    </section>
+    {% endif %}
+</main>
+{% endblock %}

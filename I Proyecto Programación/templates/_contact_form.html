@@ -1,0 +1,50 @@
+<form method="post" class="contact-form" data-contact-form {% if confirm_message %}data-confirm="{{ confirm_message }}" data-confirm-action="{{ confirm_action }}"{% endif %}>
+    <div class="form-grid compact-form-grid">
+        <label>
+            Nombre
+            <input type="text" name="nombre" value="{{ contact.nombre }}" placeholder="Nombre" required>
+        </label>
+
+        <label>
+            Apellido
+            <input type="text" name="apellido" value="{{ contact.apellido }}" placeholder="Apellido" required>
+        </label>
+
+        <label>
+            Telefono
+            <input type="text" name="telefono" value="{{ contact.telefono }}" placeholder="50601110" maxlength="8" pattern="[0-9]{8}" inputmode="numeric" required>
+        </label>
+
+        <label>
+            Categoria
+            <select name="categoria" required>
+                {% for category in categories %}
+                <option value="{{ category }}" {% if contact.categoria == category %}selected{% endif %}>{{ category }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>
+            Correo
+            <input type="email" name="correo" value="{{ contact.correo }}" placeholder="correo@ejemplo.com" required>
+        </label>
+
+        <label>
+            Tipo
+            <select name="favorito" required>
+                <option value="No" {% if not contact.favorito %}selected{% endif %}>Normal</option>
+                <option value="Si" {% if contact.favorito %}selected{% endif %}>Favorito</option>
+            </select>
+        </label>
+
+        <label class="span-2">
+            Dirección
+            <textarea name="direccion" rows="3" placeholder="Direccion del contacto" required>{{ contact.direccion }}</textarea>
+        </label>
+    </div>
+
+    <div class="button-row centered-actions">
+        <button type="submit" class="secondary-btn">{{ submit_label }}</button>
+        <a href="{{ cancel_url }}" class="secondary-btn" data-confirm-link="Desea salir sin guardar cambios?" data-confirm-action="Salir">Cancelar</a>
+    </div>
+</form>

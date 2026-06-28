@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Reporte general{% endblock %}
+
+{% block content %}
+<main class="page-shell">
+    <section class="search-results-header">
+        <h1>Reporte general</h1>
+        <a href="{{ url_for('inicio') }}" class="secondary-btn">Volver</a>
+    </section>
+
+    <section class="report-grid">
+        <article class="report-card">
+            <span>Total</span>
+            <strong>{{ total_contacts }}</strong>
+            <p>Contactos registrados</p>
+        </article>
+
+        <article class="report-card">
+            <span>Favoritos</span>
+            <strong>{{ favorite_count }}</strong>
+            <p>Contactos marcados como favoritos</p>
+        </article>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Agregar contacto{% endblock %}
+
+{% block content %}
+<main class="page-shell form-page">
+    <section class="form-panel brown-panel">
+        <div class="form-heading">
+            <h1>Agregar contacto</h1>
+        </div>
+
+        {% set submit_label = "Agregar" %}
+        {% set cancel_url = url_for('inicio') %}
+        {% set confirm_message = "Desea agregar este contacto?" %}
+        {% set confirm_action = "Agregar" %}
+        {% include "_contact_form.html" %}
+    </section>
+</main>
+{% endblock %}

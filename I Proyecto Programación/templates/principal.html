@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de contactos{% endblock %}
+
+{% block content %}
+<main class="page-shell">
+    <section class="home-toolbar">
+        <a href="{{ url_for('agregar') }}" class="primary-btn">Agregar contacto</a>
+        <a href="{{ url_for('inicio', orden='nombre') }}" class="secondary-btn">Ordenar A-Z</a>
+    </section>
+
+    {% if ordered %}
+    <p class="notice">Contactos ordenados alfabeticamente</p>
+    {% endif %}
+
+    <section class="contact-area" aria-label="Contactos">
+        {% if contacts %}
+        <div class="contact-grid">
+            {% for contact in contacts %}
+            <a href="{{ url_for('contacto', row_id=contact.row_id) }}" class="contact-card">
+                <span class="mini-avatar">
+                </span>
+                <strong>{{ contact.nombre_completo }}</strong>
+                <span>{{ contact.correo }}</span>
+                <small>{{ contact.telefono }}</small>
+                <em>{{ contact.tipo }}</em>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h2>No hay contactos registrados</h2>
+            <p>Registre su primer contacto.</p>
+            <a href="{{ url_for('agregar') }}" class="primary-btn">Agregar contacto</a>
+        </div>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

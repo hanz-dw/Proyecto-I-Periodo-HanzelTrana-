@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Editar contacto{% endblock %}
+
+{% block content %}
+<main class="page-shell form-page">
+    <section class="form-panel brown-panel">
+        <div class="form-heading">
+            <h1>Editar contacto</h1>
+        </div>
+
+        {% set submit_label = "Editar" %}
+        {% set cancel_url = url_for('contacto', row_id=contact.row_id) %}
+        {% set confirm_message = "Desea guardar los cambios de este contacto?" %}
+        {% set confirm_action = "Editar" %}
+        {% include "_contact_form.html" %}
+    </section>
+</main>
+{% endblock %}

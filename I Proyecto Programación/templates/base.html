@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gestor de contactos{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    {% if session.get('logged_in') %}
+    <header class="navbar">
+        <div class="profile-menu">
+            <button type="button" class="icon-btn profile-trigger" id="profileToggle" aria-label="Abrir perfil" aria-expanded="false" aria-controls="profileMenu">
+                <img src="{{ url_for('static', filename='images/profile_picture.png') }}" alt="Foto de perfil" id="img-icon-home">
+            </button>
+            <nav class="profile-dropdown" id="profileMenu" aria-label="Opciones de perfil">
+                <a href="{{ url_for('perfil') }}">Mi perfil</a>
+                <a href="{{ url_for('inicio') }}">Ver contactos</a>
+                <a href="{{ url_for('reporte')}}">Ver reporte</a>
+                <form action="{{ url_for('logout') }}"
+                    method="POST"
+                    data-confirm-title="Cerrar Sesión"
+                    data-confirm="¿Estás seguro de que deseas cerrar sesión?"
+                    data-confirm-action="Cerrar sesión">
+
+                    <button type="submit" class="logout-btn">
+                        Cerrar sesión
+                    </button>
+                </form>
+            </nav>
+        </div>
+
+        <form method="get" action="{{ url_for('buscar') }}" class="top-search" role="search">
+            <img src="{{ url_for('static', filename='images/search.png') }}" alt="">
+            <input type="search" name="q" id="topSearchInput" value="{{ request.args.get('q', '') }}" placeholder="Buscar contacto" autocomplete="off">
+            <div class="recent-searches" id="recentSearches" hidden></div>
+        </form>
+
+        <a href="{{ url_for('inicio') }}" class="icon-btn home-link" aria-label="Ir a inicio">
+            <img src="{{ url_for('static', filename='images/home.png') }}" alt="">
+        </a>
+        </nav>
+    </header>
+    {% endif %}
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    <script>
+        window.flashMessages = {{ messages|tojson }};
+    </script>
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+    <div class="popup-backdrop" id="popupBackdrop" hidden>
+        <section class="popup-card" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+            <button type="button" class="popup-close" id="popupClose" aria-label="Cerrar">x</button>
+            <p class="popup-kicker" id="popupKicker">Notificación</p>
+            <h2 id="popupTitle">Aviso</h2>
+            <p id="popupMessage"></p>
+            <div class="popup-actions" id="popupActions">   
+                <button type="button" class="primary-btn" id="popupAccept">Aceptar</button>
+                <button type="button" class="secondary-btn" id="popupCancel">Cancelar</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

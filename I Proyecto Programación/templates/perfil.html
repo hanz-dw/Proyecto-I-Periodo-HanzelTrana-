@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Mi perfil{% endblock %}
+
+{% block content %}
+<main class="page-shell profile-page">
+    <section class="profile-card">
+        <span>
+            <img src="{{ url_for('static', filename='images/profile_picture.png') }}" alt="Foto de perfil">
+        </span>
+        <h1>{{ profile.nombre }}</h1>
+        <p>Trabajo: {{ profile.trabajo }}</p>
+        <p>Teléfono: {{ profile.telefono }}</p>
+        <p>Correo: {{ profile.correo }}</p>
+
+        <div class="button-row centered-actions">
+            <a href="{{ url_for('editar_perfil') }}" class="secondary-btn">Editar</a>
+            <a href="{{ url_for('logout') }}" 
+                class="secondary-btn" 
+                data-confirm-title="Cerrar Sesión"
+                data-confirm-link="¿Estás seguro de que deseas cerrar sesión?" 
+                data-confirm-action="cerrar sesión">Cerrar sesión</a>
+        </div>
+    </section>
+</main>
+{% endblock %}

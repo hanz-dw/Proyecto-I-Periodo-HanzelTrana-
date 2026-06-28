@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Buscar contacto{% endblock %}
+
+{% block content %}
+<main class="page-shell">
+    <section class="search-results-header">
+        <h1>Resultados de busqueda</h1>
+        <a href="{{ url_for('inicio') }}" class="secondary-btn">Limpiar busqueda</a>
+    </section>
+
+    {% if query %}
+    <section class="contact-area">
+        {% if contacts %}
+        <div class="contact-grid">
+            {% for contact in contacts %}
+            <a href="{{ url_for('contacto', row_id=contact.row_id) }}" class="contact-card">
+                <span class="mini-avatar"></span>
+                <strong>{{ contact.nombre_completo }}</strong>
+                <span>{{ contact.correo }}</span>
+                <small>{{ contact.telefono }}</small>
+                <em>{{ contact.tipo }}</em>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h2>Sin resultados</h2>
+            <p>No se encontraron contactos con ese nombre.</p>
+        </div>
+        {% endif %}
+    </section>
+    {% else %}
+    <div class="empty-state">
+        <h2>Busque un contacto</h2>
+        <p>Use la barra superior para buscar por nombre.</p>
+    </div>
+    {% endif %}
+</main>
+{% endblock %}

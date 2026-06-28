@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    
+    {% block content %}
+<main class="login-shell">
+
+    <section class="welcome-copy">
+        <h1>Welcome</h1>
+    </section>
+
+    <section class="login-panel" aria-labelledby="login-title">
+        <h2 id="login-title">Log in</h2>
+
+        <form method="post" action="{{ url_for('login') }}" class="stack-form">
+            <label>
+                Email
+                <input type="text" name="usuario" placeholder="Ingrese su usuario" required>
+            </label>
+
+            <label>
+                Contraseña
+                <input type="password" name="password" placeholder="Ingrese su contraseña" required>
+            </label>
+
+            <button type="submit" class="beige-btn">Ingresar</button>
+        </form>
+    </section>
+
+</main>
+
+{% endblock %}
+
+
+
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+<script>
+    window.flashMessages = {{ messages|tojson }};
+</script>
+{% endwith %}
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+    <div class="popup-backdrop" id="popupBackdrop" hidden>
+        <section class="popup-card" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+            <button type="button" class="popup-close" id="popupClose" aria-label="Cerrar">x</button>
+            <p class="popup-kicker" id="popupKicker">Notificación</p>
+            <h2 id="popupTitle">Aviso</h2>
+            <p id="popupMessage"></p>
+            <div class="popup-actions" id="popupActions">
+                <button type="button" class="primary-btn" id="popupAccept">Aceptar</button>
+                <button type="button" class="secondary-btn" id="popupCancel">Cancelar</button>
+            </div>
+        </section>
+    </div>
+
+
+</body>
+</html>
